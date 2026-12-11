@@ -1,0 +1,57 @@
+# Pages CMS configuration for storymint-site
+media:
+  input: assets
+  output: /assets
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: "articles"
+    format: "raw"
+    filename:
+      template: "{fields.slug}.html"
+    view:
+      fields: [slug]
+    fields:
+      - name: slug
+        label: File name (no .html)
+        type: string
+        required: true
+      - name: body
+        label: Page HTML
+        type: code
+        options:
+          language: html
+        default: |
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Article title — StoryMint</title>
+          <meta name="description" content="One line summary of the article.">
+          <link rel="canonical" href="https://storymint.xyz/articles/article-slug">
+          <meta property="og:title" content="Article title — StoryMint">
+          <meta property="og:description" content="One line summary of the article.">
+          <meta property="og:type" content="website">
+          <meta property="og:url" content="https://storymint.xyz/articles/article-slug">
+          <link rel="stylesheet" href="/style.css">
+          </head>
+          <body>
+          <header class="site"><div class="wrap">
+          <a class="brand" href="/">Story<span>Mint</span></a>
+          <nav class="top"><a href="/">All books</a><a href="/articles/">Articles</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+          </div></header>
+          <div class="article"><div class="wrap">
+          <p class="crumb"><a href="/">All books</a> / <a href="/articles/">Articles</a></p>
+          <h1>Article title</h1>
+          <p class="dek">One line summary of the article.</p>
+          <p>Write the article here. Paragraphs go in &lt;p&gt; tags.</p>
+          <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The three AI agent books, and how they fit together", "description": "A 116-page guide, a 10-chapter handbook, a workbook of 10 worksheets and a pack of 110 prompts. Which one to start with.", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Younes El Mouhtafid"}, "publisher": {"@type": "Organization", "name": "StoryMint"}, "url": "https://storymint.xyz/articles/the-three-ai-agent-books"}</script>
+          <footer class="site"><div class="wrap">
+          <p><strong>StoryMint</strong> — books and printable books by Younes El Mouhtafid, Marrakesh, Morocco.</p>
+          <p>Every title is sold as an instant download. Payment and delivery are handled by the store where the book is listed (Payhip). Questions: <a href="mailto:salatrir@gmail.com">salatrir@gmail.com</a> · WhatsApp <a href="https://wa.me/212612605737">+212 612 605 737</a>.</p>
+          <p>Prices in US dollars. Covers and page counts are as shown on each store listing.</p>
+          <p><a href="https://app.pagescms.org" rel="nofollow" style="opacity:.55;font-size:.85em">Admin</a></p>
+          </div></footer>
+          </body></html>
