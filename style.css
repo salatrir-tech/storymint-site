@@ -71,3 +71,5 @@ footer.site a{color:var(--muted)}
 .artlist p{margin:0;color:var(--muted);font-size:16px}
 .artlist .who{margin-top:8px;font-size:14px;color:var(--muted)}
 @media(max-width:720px){.hero h1{font-size:32px}.bookpage .top{grid-template-columns:1fr}.bookpage img.cover{max-width:320px}.article h1{font-size:28px}}
+
+.brand::before{content:"";display:inline-block;width:26px;height:26px;margin-right:.5rem;vertical-align:-6px;background:url(/logo.svg) no-repeat center/contain}
