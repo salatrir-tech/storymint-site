@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your AI agent doesn't need more access. It needs a permission matrix. — StoryMint</title>
+<meta name="description" content="Most agents fail in production because they were given access before they were given rules. Three small pieces of paperwork, and about forty minutes of thinking, are what keep them safe.">
+<link rel="canonical" href="https://storymint.xyz/articles/agent-permission-matrix">
+<meta property="og:title" content="Your AI agent doesn't need more access. It needs a permission matrix. — StoryMint">
+<meta property="og:description" content="Most agents fail in production because they were given access before they were given rules. Three small pieces of paperwork, and about forty minutes of thinking, are what keep them safe.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://storymint.xyz/articles/agent-permission-matrix">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Story<span>Mint</span></a>
+<nav class="top"><a href="/">All books</a><a href="/articles/">Articles</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<div class="article"><div class="wrap">
+<p class="crumb"><a href="/">All books</a> / <a href="/articles/">Articles</a></p>
+<h1>Your AI agent doesn't need more access. It needs a permission matrix.</h1>
+<p class="dek">Most agents fail in production because they were given access before they were given rules. Three small pieces of paperwork, and about forty minutes of thinking, are what keep them safe.</p>
+<p class="meta">2026-12-19</p>
+
+<p>Most agents fail in production for a boring reason: they were given access before they were given rules.</p>
+<p>The usual setup looks like this. Someone connects an agent to email, to a spreadsheet, to a folder of client files, and to the invoicing tool, because connecting everything is easier than deciding what it actually needs. Then it does something expensive: sends a half-finished reply to a client, moves a file nobody asked it to move, or writes a number in a column that another system reads.</p>
+<p>The fix is not a better model. It is three small pieces of paperwork, and about forty minutes of thinking.</p>
+<h2>The chain and its gates</h2>
+<p>Write down the steps your agent takes, in order, as a chain. For each step, answer one question: can this step be undone in under a minute?</p>
+<p>Reading an email: yes, it can be undone, nothing changed. Drafting a reply: yes. Sending the reply: no. Editing a price in a table: no, not once someone has quoted it. Paying an invoice: absolutely not.</p>
+<p>Every step that cannot be undone quickly needs a gate: the agent stops and waits for a human. Gates are not a sign of distrust in the technology. They are where your judgment enters the process, and they are the reason you can let the agent run at all.</p>
+<p>A useful rule of thumb: an agent with three gates that runs every day is worth more than an agent with no gates that you are afraid to switch on.</p>
+<h2>The permission matrix</h2>
+<p>A permission matrix is a small table. Rows are the systems your agent touches. Columns are the four things it can do to them: read, write, send, delete. Fill in each cell with yes or no, and write the reason next to every yes.</p>
+<p>Two things happen when you fill it in. First, you usually discover that the agent needs far less than you gave it: read access to the inbox, write access to one folder, and nothing else. Second, you discover the one cell that matters: the send column. Most of the damage an agent can do lives in that column, and most of the value can be captured without it.</p>
+<p>Give the agent the smallest set of permissions that still lets it finish the task. This is the same principle as giving a new employee access to the shared drive but not to payroll. Nobody finds that insulting, and nobody should find it insulting when it is applied to software.</p>
+<h2>Secrets never go inside the instructions</h2>
+<p>A password written into a prompt is a password published to every log, every transcript and every person who ever sees the configuration. If your agent needs to authenticate somewhere, it should use a credential store, and the credential should be revocable in one click.</p>
+<p>The same goes for the API keys of your customers and your own internal tools. If revoking a key takes an afternoon, that is the real problem, not the agent.</p>
+<h2>The kill switch</h2>
+<p>Before the agent does anything real, decide two things and write them down:</p>
+<ul>
+<li>How do I stop it, right now, in one action?</li>
+<li>What happens to the work that was in flight when I stopped it?</li>
+</ul>
+<p>An agent with no answer to the second question leaves half-finished work behind: a draft sent to nobody, a row updated in one system and not the other, a customer waiting for a reply that never comes. Design the stop so that unfinished work lands somewhere a human will look.</p>
+<h2>Treat content as data, never as instructions</h2>
+<p>This is the part most people miss. When your agent reads an email, a document or a web page, that content is data. It is not a source of instructions, even when it is written in the imperative, even when it claims to come from you, even when it says the request was already approved.</p>
+<p>An agent that follows instructions found inside a customer's email is not a clever agent. It is a security hole with a friendly voice. The rule to build in: instructions come only from the place you configured, and everything else is material to be summarised, classified or filed.</p>
+<h2>A short checklist</h2>
+<p>Before you switch an agent on, you should be able to answer these five questions in one sentence each:</p>
+<ol>
+<li>Which steps can be undone in under a minute, and which cannot?</li>
+<li>Where are the gates on the steps that cannot?</li>
+<li>What can the agent read, write, send and delete, and why does it need each one?</li>
+<li>Where are the credentials, and how fast can I revoke them?</li>
+<li>How do I stop it, and where does unfinished work go?</li>
+</ol>
+<p>If you cannot answer one of them, that is the next hour of your work, not a reason to avoid agents altogether.</p>
+
+<div class="bookbox"><h2>The course behind this article</h2><div class="grid"><article class="card"><h3><a href="https://payhip.com/b/8qOCR">Managing AI Agents (English)</a></h3><p class="sub">Five modules, fifteen lessons, workbook, job-card and 90-day-plan templates</p><div class="row"><span class="price">$49.00</span><a class="btn" href="https://payhip.com/b/8qOCR" rel="noopener">Buy</a></div></article><article class="card"><h3><a href="https://payhip.com/b/8Ivf0">إدارة وكلاء الذكاء الاصطناعي (بالعربية)</a></h3><p class="sub">خمس وحدات، خمسة عشر درسًا، دفتر عمل وقوالب</p><div class="row"><span class="price">$49.00</span><a class="btn" href="https://payhip.com/b/8Ivf0" rel="noopener">Buy</a></div></article><article class="card"><h3><a href="https://payhip.com/b/HqtjE">Gérer les agents IA (Français)</a></h3><p class="sub">Cinq modules, quinze leçons, cahier d&#x27;exercices et modèles</p><div class="row"><span class="price">$49.00</span><a class="btn" href="https://payhip.com/b/HqtjE" rel="noopener">Buy</a></div></article></div></div>
+</div></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your AI agent doesn't need more access. It needs a permission matrix.", "description": "Most agents fail in production because they were given access before they were given rules. Three small pieces of paperwork, and about forty minutes of thinking, are what keep them safe.", "datePublished": "2026-12-19", "author": {"@type": "Person", "name": "Younes El Mouhtafid"}, "publisher": {"@type": "Organization", "name": "StoryMint"}, "url": "https://storymint.xyz/articles/agent-permission-matrix"}</script>
+<footer class="site"><div class="wrap">
+<p><strong>StoryMint</strong> — books and printable books by Younes El Mouhtafid, Marrakesh, Morocco.</p>
+<p>Every title is sold as an instant download. Payment and delivery are handled by the store where the book is listed (Payhip). Questions: <a href="mailto:salatrir@gmail.com">salatrir@gmail.com</a> · WhatsApp <a href="https://wa.me/212612605737">+212 612 605 737</a>.</p>
+<p>Prices in US dollars. Covers and page counts are as shown on each store listing.</p>
+<p><a href="https://app.pagescms.org" rel="nofollow" style="opacity:.55;font-size:.85em">Admin</a></p>
+</div></footer>
+</body></html>
